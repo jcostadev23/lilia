@@ -19,9 +19,8 @@ const Loader: React.FC<Props> = ({ size = "large" }) => {
   return (
     <div className="flex items-center justify-center">
       <div className={`relative ${getSizeClassName()}`}>
-        <div className="absolute inset-0 rounded-full border border-pink-400/40 animate-spin"></div>
-        <div className="absolute inset-2 rounded-full bg-gradient-to-br from-pink-400/80 to-cyan-400/60 blur-sm"></div>
-        <div className="absolute inset-4 rounded-full bg-slate-950"></div>
+        <div className="absolute inset-0 rounded-full border border-white/20 border-t-[#c4b0a6] animate-spin"></div>
+        <div className="absolute inset-4 rounded-full bg-[#0c0b0b]"></div>
       </div>
     </div>
   );

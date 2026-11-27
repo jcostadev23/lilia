@@ -5,7 +5,7 @@ interface Props {
 }
 const Description: React.FC<Props> = (props) => {
   return (
-    <p className="text-base sm:text-lg text-slate-200 font-medium text-center p-12 leading-relaxed">
+    <p className="text-lg sm:text-xl text-white/70 leading-relaxed">
       {props.description}
     </p>
   );

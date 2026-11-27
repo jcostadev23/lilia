@@ -11,5 +11,13 @@
   --spacing-20: 40px;
   --spacing-24: 48px;
   --spacing-32: 64px;
+
+  --color-bg: #0c0b0b;
+  --color-bg-mid: #121111;
+  --color-surface: rgba(28, 24, 23, 0.88);
+  --color-accent: #c4b0a6;
+  --color-accent-strong: #a8897e;
+  --color-text: #f3eee9;
+  --color-text-muted: rgba(243, 238, 233, 0.62);
+  --color-line: rgba(243, 238, 233, 0.1);
 }
-  

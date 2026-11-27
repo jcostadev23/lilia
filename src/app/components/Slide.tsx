@@ -15,19 +15,19 @@ const SlidePicture = () => {
   }, []);
 
   return (
-    <div className="relative w-full overflow-hidden">
+    <div className="relative w-full max-w-[480px] mx-auto overflow-hidden">
       <div
         className="flex transition-transform ease-in-out duration-1000"
         style={{ transform: `translateX(-${currentIndex * 100}%)` }}
       >
         {allData.map((data) => (
           <div className="flex-shrink-0 w-full" key={data.id}>
-            <div key={data.id} className="aspect-[1/1]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/8 bg-[#121111]">
               <Image
-                className="transition-transform opacity-90 rounded-3xl border border-white/10 bg-slate-950/40 object-contain shadow-[0_30px_80px_rgba(15,23,42,0.6)]"
+                className="object-cover object-top"
                 src={data.image1}
-                width={640}
-                height={640}
+                fill
+                sizes="480px"
                 alt={"work picture"}
               />
             </div>

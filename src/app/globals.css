@@ -3,35 +3,16 @@
 @tailwind components;
 @tailwind utilities;
 
-@keyframes neon-pulse {
-  0%, 100% {
-    box-shadow:
-      0 0 0 1px rgba(236, 72, 153, 0.25),
-      0 0 20px rgba(236, 72, 153, 0.12),
-      0 0 60px rgba(56, 189, 248, 0.06);
-  }
-  50% {
-    box-shadow:
-      0 0 0 1px rgba(236, 72, 153, 0.65),
-      0 0 40px rgba(236, 72, 153, 0.35),
-      0 0 100px rgba(56, 189, 248, 0.18);
-  }
-}
-
 @keyframes orb-float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px) scale(1);
-    opacity: 0.28;
+    opacity: 0.12;
   }
   50% {
-    transform: translateY(-40px) scale(1.12);
-    opacity: 0.45;
+    transform: translateY(-24px) scale(1.04);
+    opacity: 0.18;
   }
-}
-
-@keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
 }
 
 @layer base {
@@ -41,6 +22,7 @@
 
   body {
     font-family: var(--font-body), "Segoe UI", "Helvetica Neue", sans-serif;
+    color: var(--color-text);
   }
 }
 
@@ -55,34 +37,21 @@
   }
 
   .glass-panel {
-    background: linear-gradient(
-      140deg,
-      rgba(10, 10, 30, 0.88),
-      rgba(10, 10, 30, 0.52)
-    );
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow:
-      0 32px 80px rgba(0, 0, 0, 0.65),
-      inset 0 1px 0 rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(24px);
+    background: rgba(18, 16, 16, 0.82);
+    border: 1px solid var(--color-line);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(18px);
   }
 
   .glass-card {
-    background: linear-gradient(
-      135deg,
-      rgba(20, 20, 55, 0.92),
-      rgba(10, 10, 30, 0.72)
-    );
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow:
-      0 24px 60px rgba(0, 0, 0, 0.55),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(24px);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(18px);
   }
 
   .neon-border {
-    border: 1px solid rgba(236, 72, 153, 0.3);
-    animation: neon-pulse 4s ease-in-out infinite;
+    border: 1px solid var(--color-line);
   }
 
   .tilt-wrap {
@@ -92,33 +61,14 @@
   .tilt-card {
     position: relative;
     transform-style: preserve-3d;
-    transition: transform 0.6s ease, box-shadow 0.6s ease;
+    transition:
+      transform 0.5s ease,
+      box-shadow 0.5s ease;
   }
 
   .tilt-wrap:hover .tilt-card {
-    transform: rotateY(-10deg) rotateX(6deg) translateY(-10px);
-    box-shadow:
-      0 40px 90px rgba(0, 0, 0, 0.6),
-      0 0 80px rgba(236, 72, 153, 0.2);
-  }
-
-  .tilt-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      140deg,
-      rgba(236, 72, 153, 0.25),
-      rgba(59, 130, 246, 0.15),
-      rgba(10, 10, 30, 0.05)
-    );
-    opacity: 0;
-    transition: opacity 0.6s ease;
-    pointer-events: none;
-  }
-
-  .tilt-wrap:hover .tilt-card::before {
-    opacity: 1;
+    transform: translateY(-6px);
+    box-shadow: 0 28px 56px rgba(0, 0, 0, 0.4);
   }
 
   .card-surface {
@@ -128,53 +78,125 @@
   .gallery-wall {
     perspective: 1800px;
   }
+
+  .page-shell {
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--spacing-8);
+    padding-right: var(--spacing-8);
+  }
+
+  .accent-line {
+    width: 32px;
+    height: 1px;
+    background: var(--color-accent);
+    opacity: 0.55;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border-radius: 9999px;
+    background: #e8ddd6;
+    color: #1c1614;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition:
+      background-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .btn-primary:hover {
+    background: #f3eee9;
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border-radius: 9999px;
+    border: 1px solid var(--color-line);
+    color: var(--color-text-muted);
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .btn-ghost:hover {
+    color: var(--color-text);
+    border-color: rgba(243, 238, 233, 0.28);
+  }
 }
 
 @layer utilities {
   .bg-aurora {
     background-image:
-      radial-gradient(ellipse 80% 60% at 15% 0%, rgba(236, 72, 153, 0.28), transparent),
-      radial-gradient(ellipse 60% 50% at 85% 8%, rgba(56, 189, 248, 0.22), transparent),
-      radial-gradient(ellipse 70% 55% at 50% 90%, rgba(139, 92, 246, 0.14), transparent),
-      linear-gradient(180deg, #030310 0%, #07071a 45%, #03030f 100%);
+      radial-gradient(
+        ellipse 70% 50% at 12% 0%,
+        rgba(168, 137, 126, 0.12),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 50% 40% at 88% 8%,
+        rgba(90, 74, 68, 0.18),
+        transparent 50%
+      ),
+      linear-gradient(
+        180deg,
+        var(--color-bg) 0%,
+        var(--color-bg-mid) 50%,
+        var(--color-bg) 100%
+      );
   }
 
   .dot-grid {
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-image: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
     background-size: 40px 40px;
   }
 
   .text-glow {
-    text-shadow:
-      0 0 20px rgba(236, 72, 153, 0.65),
-      0 0 50px rgba(56, 189, 248, 0.4);
+    text-shadow: none;
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, #f9a8d4 0%, #e879f9 45%, #a78bfa 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--color-accent);
   }
 
   .orb {
     position: absolute;
     border-radius: 9999px;
-    filter: blur(80px);
+    filter: blur(90px);
     pointer-events: none;
-    animation: orb-float 12s ease-in-out infinite;
+    animation: orb-float 16s ease-in-out infinite;
   }
 
   .orb--pink {
-    background: radial-gradient(circle, rgba(236, 72, 153, 0.85), transparent 70%);
+    background: radial-gradient(
+      circle,
+      rgba(168, 137, 126, 0.45),
+      transparent 70%
+    );
   }
 
   .orb--cyan {
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.75), transparent 70%);
+    background: radial-gradient(circle, rgba(90, 74, 68, 0.4), transparent 70%);
   }
 
   .orb--purple {
-    background: radial-gradient(circle, rgba(139, 92, 246, 0.75), transparent 70%);
+    background: radial-gradient(
+      circle,
+      rgba(120, 100, 96, 0.35),
+      transparent 70%
+    );
     animation-delay: -4s;
   }
 }
